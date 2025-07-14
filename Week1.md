@@ -18,7 +18,16 @@
     * 확장성
 
 ### Chapter 2. 애플리케이션 컨테이너화
-
+* Containerizing Apps: 애플리케이션과 관련 디펜던시들을 실행 가능한 컨테이너로 패키징 하는 과정. 어디서든 일관되게 실행 가능. 개발자는 로컬에서 격리된 환경에 쉽게 진입 가능.
+* Container Image vs Container Instance
+  * container image: registry로부터 다운로드되거나 로컬에서 빌드되는 파일 아티팩트
+  * container instance: container의 실행된 형태
+* Container는 운영환경의 이점뿐만 아니라 개발자가 환경 충돌이나 복잡한 설정 지침없이도 여러 프로젝트를 동시에 작업할 수 있게 도와줌
+* Dockerfile: container를 빌드하는데 필요한 일련의 절차에 대한 지침을 포함
+  * base 이미지 활용, 의존성 추가
+  * Multistage 빌드로 빌드 환경과 런타임 환경 분리
+* Docker Compose: lightweight container orchestrator
+  * 여러 서비스를 위한 컨테이너 기반 개발 환경을 빠르게 구축할 수 있게 해줌
 
 
 ### Chapter 3. 쿠버네티스에 배포하기
