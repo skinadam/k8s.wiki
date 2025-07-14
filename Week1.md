@@ -17,4 +17,20 @@
     * 비용 효율성
     * 확장성
 
-### 애플리케이션 컨테이너화
+### Chapter 2. 애플리케이션 컨테이너화
+
+
+
+### Chapter 3. 쿠버네티스에 배포하기
+* Kubelet: 컨트롤 플레인과 통신하고 컨테이너 런타임을 통해 노드에서 실행되는 컨테이너의 라이프사이클 관리를 담당
+* Kubernetes Cluster: 컨트롤 플레인과 워커 노드로 구성
+* Pod: 컨테이너 집합. 주된 스케줄링 단위
+* Deployment: Pod에 대한 라이프사이클을 관리하는 상위 객체
+* Service: Pod 집합에서 실행 중인 애플리케이션을 네트워크 서비스로 노출하는 방법
+* Pod는 Deployment에 의해 관리되고 Service에 의해 노출됨
+* Imperative Commands
+  * deployment 생성: `kubectl create deployment timeserver --image=docker.io/wdenniss/timeserver:1`
+  * LoadBalancer 유형 서비스 생성: `kubectl expose deployment timeserver --type=LoadBalancer --port 80`
+  * 결과 관찰: `kubectl get deploy,svc`
+  * 새로운 버전으로 업데이트: `kubectl set image deployment timeserver timeserver=wdenniss/timeserver:2`
+* Local Kubernetes environments: Docker Desktop, Minikube 등으로 로컬 환경에서 쿠버네티스 클러스터를 실행할 수 있음
