@@ -22,3 +22,10 @@
     * 단점: 컴퓨팅 리소스 두배 소모, kubernetes deployment에서는 직접 지원이 안됨
 
 ### Chapter 5. Resource Management
+* Pod scheduling
+  * Quality of service
+    * GUARANTEED CLASS
+    * BURSTABLE CLASS
+    * BEST EFFORT
+  * Evictions, priority, and preemption
+* Calculating Pod resources
