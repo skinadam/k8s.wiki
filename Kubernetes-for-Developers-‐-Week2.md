@@ -23,9 +23,24 @@
 
 ### Chapter 5. Resource Management
 * Pod scheduling
-  * Quality of service
+  * Quality of service: 노드의 리소스가 부족해지고 리소스를 회수하기 위해 Pod를 강제로 제거해야하는 경우, Pod에 순위를 지정하여 먼저 제거할 Pod를 선택
     * GUARANTEED CLASS
+      * Pod가 요청한 리소스만큼 각 Pod가 사용하도록 보장하기 때문에 가장 안정적
+      * 다양한 조건에서 항상 동일한 리소스를 사용할 수 있으며, 스케줄링된 것보다 많은 리소스는 사용할 수 없기 때문에 노드에서 제거되지 않음
     * BURSTABLE CLASS
+      * requests보다 limits를 높게 설정
+      * 리소스에 여유가 있는 경우 일시적으로 burst해서 사용가능
+      * 메모리와 같은 리소스 요청을 초과하지 않는 한 Pod eviction으로 부터 안전
     * BEST EFFORT
-  * Evictions, priority, and preemption
+      * requests나 limits 값이 설정되지 않은 Pod는 Best Effort로 간주
+      * 리소스 경합이 발생하면 노드에서 가장 먼제 eviction됨
+  * Evictions
+    * 메모리와 같은 유한한 리소스에 대해 경합이 발생하는 경우, 요청된 값 이상으로 리소스를 사용하는 Pod를 제거하여 리소스를 회수
+  * Priority
+    * 순위를 조정하기 위해 priority class를 통해 Pod에 할당할 수 있는 정수
+    * 우선순위에 따라 정렬된 다음 사용량이 요청값보다 많은지를 고려해 정렬
+    * 요청값보다 덜 사용하는 Pod는 우선순위에 관계없이 eviction 대상에 미포함
+  * Preemption
+    * 용량이 확보될때까지 기다리지 않고 우선순위가 높은 워크로드가 낮은 워크로드를 밀어내고 실행되게 할 경우 사용
+    * deployment나 다른 관리형 워크로드 유형에 속하는 pod가 자원부족으로 eviction되면 kubernetes는 해당 pod를 잊지 않고 다시 스케줄링함
 * Calculating Pod resources
